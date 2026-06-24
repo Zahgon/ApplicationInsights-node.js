@@ -8,15 +8,14 @@ export class AttributeLogProcessor implements LogRecordProcessor {
     
     // Override onEmit to apply log record attributes before exporting
     onEmit(record: ReadableLogRecord) {
-        const attributes = (record as any).attributes || ((record as any).attributes = {});
-        Object.assign(attributes, this._attributes);
+        throw new Error("STUB");
     }
 
     shutdown(): Promise<void> {
-        return Promise.resolve();
+        throw new Error("STUB");
     }
 
     forceFlush(): Promise<void> {
-        return Promise.resolve();
+        throw new Error("STUB");
     }
 }

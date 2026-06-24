@@ -8,18 +8,18 @@ export class AttributeSpanProcessor implements SpanProcessor {
     
     // Implement onStart to apply span attributes before exporting
     onStart(span: Span): void {
-        span.setAttributes(this._attributes);
+        throw new Error("STUB");
     }
 
     onEnd(): void {
-        return;
+        throw new Error("STUB");
     }
 
     shutdown(): Promise<void> {
-        return Promise.resolve();
+        throw new Error("STUB");
     }
 
     forceFlush(): Promise<void> {
-        return Promise.resolve();
+        throw new Error("STUB");
     }
 }

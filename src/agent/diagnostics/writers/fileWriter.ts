@@ -18,7 +18,7 @@ export interface FileWriterOptions {
 
 export class FileWriter implements IAgentLogger {
     public callback = (_err: Error) => {
-        // no-op
+        throw new Error("STUB");
     };
     private _ready = false;
     private _options: FileWriterOptions;
@@ -33,105 +33,31 @@ export class FileWriter implements IAgentLogger {
     }
 
     public static isNodeVersionCompatible() {
-        const majVer = process.versions.node.split(".")[0];
-        return parseInt(majVer) >= 1;
+        throw new Error("STUB");
     }
 
     // leave at "keep at single file only", "write up to certain size limit", "clear old file on process startup"
     constructor(private _filepath: string, private _filename: string, options?: Partial<FileWriterOptions>) {
-        this._options = { ...FileWriter.DEFAULT_OPTIONS, ...options };
-        this._ready = FileWriter.isNodeVersionCompatible() && makeStatusDirs(this._filepath);
-        if (this._options.deleteOnExit) {
-            FileWriter._addCloseHandler();
-            FileWriter._fullpathsToDelete.push(path.join(this._filepath, this._filename));
-        }
+        throw new Error("STUB");
     }
 
     public log(message: any) {
-        if (this._ready) {
-            const data = typeof message === "object"
-                ? Util.getInstance().stringify(message)
-                : message.toString();
-
-            // Check if existing file needs to be renamed
-            this._shouldRenameFile((err, shouldRename) => {
-                if (err) { return; }
-
-                if (shouldRename) {
-                    if (this._options.renamePolicy === "rolling") {
-                        renameCurrentFile(this._filepath, this._filename, (renameErr, renamedFullpath) => {
-                            if (renameErr) { return; }
-                            FileWriter._fullpathsToDelete.push(renamedFullpath);
-                            this._options.append
-                                ? this._appendFile(`${data}\n`)
-                                : this._writeFile(data);
-                        });
-                    } else if (this._options.renamePolicy === "overwrite") {
-                        // Clear the current file
-                        this._writeFile(data);
-                    } else if (this._options.renamePolicy === "stop") {
-                        // Stop future logging
-                        this._ready = false;
-                    }
-                } else {
-                    this._options.append
-                        ? this._appendFile(`${data}\n`)
-                        : this._writeFile(data);
-                }
-            });
-
-        }
+        throw new Error("STUB");
     }
 
     private _appendFile(message: string) {
-        const fullpath = path.join(this._filepath, this._filename);
-        fs.appendFile(fullpath, message, (err) => {
-            this.callback(err);
-        });
+        throw new Error("STUB");
     }
 
     private _writeFile(message: string) {
-        const fullpath = path.join(this._filepath, this._filename);
-        fs.writeFile(fullpath, message, { mode: this._options.chmod }, this.callback);
+        throw new Error("STUB");
     }
 
     private static _addCloseHandler() {
-        if (!FileWriter._listenerAttached) {
-            process.on("exit", () => {
-                FileWriter._fullpathsToDelete.forEach((filename) => {
-                    try {
-                        fs.unlinkSync(filename);
-                    } catch (err) { /** ignore errors */ }
-                });
-            });
-            FileWriter._listenerAttached = true;
-        }
+        throw new Error("STUB");
     }
 
     private _shouldRenameFile(callback?: (err: Error | null, shouldRename?: boolean) => void): void {
-        const fullpath = path.join(this._filepath, this._filename);
-        fs.stat(fullpath, (err, stats) => {
-            if (err) {
-                if (err.code === "ENOENT" && typeof callback === "function") {
-                    callback(null, false);
-                } else if (typeof callback === "function") {
-                    callback(err);
-                }
-                return;
-            }
-
-            if (stats.size > this._options.sizeLimit) {
-                callback(null, true);
-            } else {
-                const createDate = new Date(stats.birthtime);
-                const currentDate = new Date();
-                const result = (
-                    createDate.getUTCDate() !== currentDate.getUTCDate() ||
-                    createDate.getUTCMonth() !== currentDate.getUTCMonth() ||
-                    createDate.getUTCFullYear() !== currentDate.getUTCFullYear()
-                );
-                callback(null, result);
-            }
-        });
+        throw new Error("STUB");
     }
 }

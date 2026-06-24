@@ -27,17 +27,7 @@ export class CorrelationContextManager {
      * @returns ICorrelationContext object
      */
     public static spanToContextObject(spanContext: SpanContext, parentId?: string, name?: string, traceState?: TraceState): ICorrelationContext {
-        // Generate a basic ITraceparent to satisfy the ICorrelationContext interface
-        const traceContext: ITraceparent = {
-            legacyRootId: "",
-            traceId: spanContext?.traceId,
-            spanId: spanContext?.spanId,
-            traceFlag: spanContext?.traceFlags?.toString(),
-            parentId: parentId,
-            version: "00"
-        };
-
-        return this.generateContextObject(traceContext.traceId, traceContext.parentId, name, traceContext, traceState);
+        throw new Error("STUB");
     }
 
     /**
@@ -47,31 +37,11 @@ export class CorrelationContextManager {
      * @returns ICorrelationContext object
      */
     public static getCurrentContext(): ICorrelationContext | null {
-        if (!this._isDisabled) {
-            // Gets the active span and extracts the context to populate and return the ICorrelationContext object
-            let activeSpan: Span = trace.getSpan(context.active()) as Span;
-
-            // If no active span exists, create a new one. This is needed if runWithContext() is executed without an active span
-            if (!activeSpan) {
-                activeSpan = trace.getTracer(CONTEXT_NAME).startSpan(CONTEXT_NAME) as Span;
-            }
-            const traceStateObj: TraceState = new TraceState(activeSpan?.spanContext()?.traceState?.serialize());
-            const parentSpanId = this._getParentSpanId(activeSpan);
-
-            return this.spanToContextObject(activeSpan?.spanContext(), parentSpanId, activeSpan?.name, traceStateObj);
-        }
-        return null;
+        throw new Error("STUB");
     }
 
     private static _getParentSpanId(span: Span | null): string | undefined {
-        if (!span) {
-            return undefined;
-        }
-        const spanAny = span as any;
-        if (typeof spanAny.parentSpanContext === "function") {
-            return spanAny.parentSpanContext()?.spanId;
-        }
-        return spanAny.parentSpanId || spanAny.parentSpanContext?.spanId;
+        throw new Error("STUB");
     }
 
     /**
@@ -90,25 +60,7 @@ export class CorrelationContextManager {
         traceparent?: ITraceparent,
         tracestate?: TraceState
     ): ICorrelationContext {
-        // Cast OpenTelemetry TraceState object to ITracestate object
-        const ITraceState: ITracestate = {
-            fieldmap: tracestate?.serialize()?.split(",")
-        };
-
-        return {
-            operation: {
-                name: operationName,
-                id: operationId,
-                parentId: parentId,
-                traceparent: traceparent,
-                tracestate: ITraceState,
-            },
-            // Headers are not being used so custom properties will always be stubbed out
-            customProperties: {
-                getProperty(prop: string) { return "" },
-                setProperty(prop: string) { return "" },
-            } as ICustomProperties,
-        }
+        throw new Error("STUB");
     }
 
     /**
@@ -120,14 +72,7 @@ export class CorrelationContextManager {
      * @returns any
      */
     public static runWithContext(ctx: ICorrelationContext, fn: () => any): any {
-        // Creates a new Context object containing the values from the ICorrelationContext object, then sets the active context to the new Context
-        try {
-            const newContext: Context = trace.setSpanContext(context.active(), this._contextObjectToSpanContext(ctx));
-            return context.with(newContext, fn);
-        } catch (error) {
-            diag.warn("Error binding to session context", Util.getInstance().dumpObj(error));
-        }
-        return fn();
+        throw new Error("STUB");
     }
 
     /**
@@ -135,11 +80,7 @@ export class CorrelationContextManager {
      * @param emitter emitter to bind to the current context
      */
     public static wrapEmitter(emitter: events.EventEmitter): void {
-        try {
-            context.bind(context.active(), emitter);
-        } catch (error) {
-            diag.warn("Error binding to session context", Util.getInstance().dumpObj(error));
-        }
+        throw new Error("STUB");
     }
 
     /**
@@ -153,18 +94,7 @@ export class CorrelationContextManager {
      * @returns Generic type T
      */
     public static wrapCallback<T>(fn: T, ctx?: ICorrelationContext): T {
-        try {
-            if (ctx) {
-                // Create the new context and bind it if context is passed
-                const newContext: Context = trace.setSpanContext(context.active(), this._contextObjectToSpanContext(ctx));
-                return context.bind(newContext, fn);
-            }
-            // If no context is passed, bind to the current context
-            return context.bind(context.active(), fn);
-        } catch (error) {
-            diag.error("Error binding to session context", Util.getInstance().dumpObj(error));
-            return fn;
-        }
+        throw new Error("STUB");
     }
 
     /**
@@ -186,112 +116,21 @@ export class CorrelationContextManager {
         input: AzureFnContext | (http.IncomingMessage | AzureFnRequest) | SpanContext | Span,
         request?: HttpRequest | string | AzureFnHttpRequest
     ): ICorrelationContext {
-        const traceContext = (input && (input as AzureFnContext).traceContext || null) as AzureFnTraceContext;
-        const span = input && (input as Span).spanContext ? input as Span : null;
-        const spanContext = input && (input as SpanContext).traceId ? input as SpanContext : null;
-        const headers = input && (input as any).headers;
-
-        if (span) {
-            trace.setSpanContext(context.active(), span.spanContext());
-            const parentSpanId = this._getParentSpanId(span);
-            return this.spanToContextObject(
-                span.spanContext(),
-                parentSpanId,
-            );
-        }
-
-        if (spanContext) {
-            trace.setSpanContext(context.active(), spanContext);
-            return this.spanToContextObject(
-                spanContext,
-            );
-        }
-
-        if (traceContext || headers) {
-            let traceparent = null;
-            let tracestate = null;
-            if (traceContext) {
-                // Use the headers on the request from Azure Functions to set the active context
-                const azureFnRequest = request as AzureFnRequest;
-                // New programming model
-                if (azureFnRequest?.headers && azureFnRequest?.headers.get) {
-                    traceparent = (azureFnRequest.headers as any).get("traceparent") || (azureFnRequest.headers as any).get("request-id");
-                    tracestate = (azureFnRequest.headers as any).get("tracestate");
-                }
-                // Old programming model 
-                else if (azureFnRequest?.headers) {
-                    // request-id is a GUID-based unique identifier for the request
-                    traceparent = (azureFnRequest.headers as HttpRequestHeaders).traceparent ? (azureFnRequest.headers as HttpRequestHeaders).traceparent : (azureFnRequest.headers as HttpRequestHeaders)["request-id"];
-                    tracestate = (azureFnRequest.headers as HttpRequestHeaders).tracestate;
-                }
-
-                if (!traceparent && traceContext.traceparent) {
-                    traceparent = traceContext.traceparent;
-                } else if (!traceparent && traceContext.traceParent) {
-                    traceparent = traceContext.traceParent;
-                }
-
-                if (!tracestate && traceContext.tracestate) {
-                    tracestate = traceContext.tracestate;
-                } else if (!tracestate && traceContext.traceState) {
-                    tracestate = traceContext.traceState;
-                }
-            }
-
-            // If headers is defined instead of traceContext, use the headers to set the traceparent and tracestate
-            // If headers is not an instance of Headers, we use the old programming model, otherwise use the old v3 values
-            if (headers && (headers as HttpRequestHeaders).traceparent) {
-                traceparent = (headers as HttpRequestHeaders).traceparent ? (headers as HttpRequestHeaders).traceparent.toString() : null;
-                tracestate = (headers as HttpRequestHeaders).tracestate ? (headers as HttpRequestHeaders).tracestate.toString() : tracestate;
-            } else if (headers && headers.get) {
-                traceparent = (headers as any).get("traceparent") || (headers as any).get("request-id");
-                tracestate = (headers as any).get("tracestate");
-            }
-
-            const traceArray: string[] = traceparent?.split("-");
-
-            const tracestateObj: TraceState = new TraceState();
-            tracestate?.split(",").forEach((pair: string) => {
-                const kv = pair.split("=");
-                tracestateObj.set(kv[0], kv[1]);
-            });
-            try {
-                return this.generateContextObject(
-                    traceArray[1],
-                    traceArray[2],
-                    null,
-                    {
-                        legacyRootId: "",
-                        parentId: "",
-                        spanId: traceArray[2],
-                        traceFlag: "",
-                        traceId: traceArray[1],
-                        version: "00",
-                    },
-                    tracestateObj
-                );
-            } catch (error) {
-                diag.warn("Error creating context object", Util.getInstance().dumpObj(error));
-            }
-        }
-        diag.warn("startOperation was called with invalid arguments");
-        return null;
+        throw new Error("STUB");
     }
 
     /**
      * Disables the CorrelationContextManager
      */
     public static disable() {
-        diag.warn("It will not be possible to re-enable the current context manager after disabling it!");
-        this._isDisabled = true;
-        context.disable();
+        throw new Error("STUB");
     }
 
     /**
      * Resets the namespace
      */
     public static reset() {
-        diag.info("This is a no-op and exists only for compatibility reasons.");
+        throw new Error("STUB");
     }
 
     /**
@@ -300,10 +139,6 @@ export class CorrelationContextManager {
      * @returns OpenTelemetry SpanContext
      */
     private static _contextObjectToSpanContext(ctx: ICorrelationContext): SpanContext {
-        return {
-            traceId: ctx.operation.id,
-            spanId: ctx.operation.traceparent?.spanId ?? "",
-            traceFlags: ctx.operation.traceparent?.traceFlag ? Number(ctx.operation.traceparent?.traceFlag) : undefined,
-        };
+        throw new Error("STUB");
     }
 }

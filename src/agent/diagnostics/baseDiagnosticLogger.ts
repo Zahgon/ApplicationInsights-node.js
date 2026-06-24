@@ -27,6 +27,6 @@ export class BaseDiagnosticLogger implements IDiagnosticLogger {
     }
 
     public logMessage(diagnosticLog: IDiagnosticLog) {
-        // No OP
+        throw new Error("STUB");
     }
 }

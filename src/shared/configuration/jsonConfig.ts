@@ -35,55 +35,14 @@ export class JsonConfig {
     public instrumentationOptions?: InstrumentationOptions;
 
     public static getInstance() {
-        if (!JsonConfig._instance) {
-            JsonConfig._instance = new JsonConfig();
-        }
-        return JsonConfig._instance;
+        throw new Error("STUB");
     }
 
     constructor() {
-        this._loadJsonFile();
+        throw new Error("STUB");
     }
 
     private _loadJsonFile() {
-        let jsonString = "";
-        const contentJsonConfig = process.env[ENV_CONTENT];
-        // JSON string added directly in env variable
-        if (contentJsonConfig) {
-            jsonString = contentJsonConfig;
-        }
-        // JSON file
-        else {
-            const configFileName = "applicationinsights.json";
-            const rootPath = path.join(__dirname, "../../../"); // Root of folder (__dirname = ../dist-esm/src)
-            let tempDir = path.join(rootPath, configFileName); // default
-            const configFile = process.env[ENV_CONFIGURATION_FILE];
-            if (configFile) {
-                if (path.isAbsolute(configFile)) {
-                    tempDir = configFile;
-                } else {
-                    tempDir = path.join(rootPath, configFile); // Relative path to applicationinsights folder
-                }
-            }
-            try {
-                jsonString = fs.readFileSync(tempDir, "utf8");
-            } catch (err) {
-                diag.info("Failed to read JSON config file: ", err);
-            }
-        }
-        try {
-            const jsonConfig: AzureMonitorOpenTelemetryOptions = JSON.parse(jsonString);
-            this.enableAutoCollectExceptions = jsonConfig.enableAutoCollectExceptions;
-            this.otlpLogExporterConfig = jsonConfig.otlpLogExporterConfig;
-            this.otlpMetricExporterConfig = jsonConfig.otlpMetricExporterConfig;
-            this.otlpTraceExporterConfig = jsonConfig.otlpTraceExporterConfig;
-            this.enableAutoCollectPerformance = jsonConfig.enableAutoCollectPerformance;
-
-            this.azureMonitorExporterOptions = jsonConfig.azureMonitorExporterOptions;
-            this.samplingRatio = jsonConfig.samplingRatio;
-            this.instrumentationOptions = jsonConfig.instrumentationOptions;
-        } catch (err) {
-            diag.info("Missing or invalid JSON config file: ", err);
-        }
+        throw new Error("STUB");
     }
 }

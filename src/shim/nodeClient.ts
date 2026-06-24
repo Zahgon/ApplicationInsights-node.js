@@ -12,7 +12,7 @@ class NodeClient extends TelemetryClient {
      * @param telemetry Object encapsulating incoming request, response and duration information
      */
     public trackNodeHttpRequestSync(telemetry: Contracts.NodeHttpRequestTelemetry) {
-        diag.warn("trackNodeHttpRequestSync is not implemented and is a no-op.");
+        throw new Error("STUB");
     }
     
     /**
@@ -21,7 +21,7 @@ class NodeClient extends TelemetryClient {
      * @param telemetry Object encapsulating incoming request and response information
      */
     public trackNodeHttpRequest(telemetry: Contracts.NodeHttpRequestTelemetry) {
-        diag.warn("trackNodeHttpRequest is not implemented and is a no-op.");
+        throw new Error("STUB");
     }
     
     /**
@@ -30,7 +30,7 @@ class NodeClient extends TelemetryClient {
      * @param telemetry Object encapsulating outgoing request information
      */
     public trackNodeHttpDependency(telemetry: Contracts.NodeHttpRequestTelemetry) {
-        diag.warn("trackNodeHttpDependency is not implemented and is a no-op.");
+        throw new Error("STUB");
     }
 }
 

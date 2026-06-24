@@ -11,21 +11,7 @@ let logger: Logger;
 let logSendingLevel: SeverityNumber;
 
 const subscriber = (event: IStandardEvent<consolePub.IConsoleData>) => {
-    const severity = event.data.message.indexOf("Error:") > -1 ? SeverityNumber.ERROR : (event.data.stderr
-        ? SeverityNumber.WARN
-        : SeverityNumber.INFO);
-    if (logSendingLevel <= severity) {
-        let message = event.data.message.toString();
-        // Message can have a trailing newline
-        if (message.lastIndexOf("\n") === message.length - 1) {
-            message = message.substring(0, message.length - 1);
-        }
-        const logRecord: LogRecord = {
-            body: message,
-            severityNumber: severity
-        };
-        logger.emit(logRecord);
-    }
+    throw new Error("STUB");
 };
 
 export function enable(config?: InstrumentationConfig & { logSendingLevel?: SeverityNumber }) {
@@ -37,5 +23,5 @@ export function enable(config?: InstrumentationConfig & { logSendingLevel?: Seve
 }
 
 export function dispose() {
-    channel.unsubscribe("console", subscriber);
+    throw new Error("STUB");
 }

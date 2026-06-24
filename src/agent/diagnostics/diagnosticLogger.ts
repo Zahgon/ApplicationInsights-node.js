@@ -11,18 +11,10 @@ export class DiagnosticLogger extends BaseDiagnosticLogger {
     }
 
     public logMessage(diagnosticLog: IDiagnosticLog) {
-        this._addCommonProperties(diagnosticLog);
-        this._agentLogger.log(diagnosticLog);
+        throw new Error("STUB");
     }
 
     private _addCommonProperties(diagnosticLog: IDiagnosticLog) {
-        diagnosticLog.time = new Date().toUTCString();
-        diagnosticLog.extensionVersion = this._extensionVersion;
-        diagnosticLog.instrumentationKey = this._instrumentationKey;
-        diagnosticLog.language = this._language;
-        diagnosticLog.loggerName = this._loggerName;
-        diagnosticLog.siteName = this._siteName;
-        diagnosticLog.sdkVersion = this._sdkVersion;
-        diagnosticLog.subscriptionId = this._subscriptionId;
+        throw new Error("STUB");
     }
 }

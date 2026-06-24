@@ -27,46 +27,11 @@ export class AutoCollectExceptions {
     private _suppressedCount: number = 0;
 
     constructor(client: LogApi) {
-        this._client = client;
-        this._exceptionListenerHandle = this._handleException.bind(
-            this,
-            true,
-            UNCAUGHT_EXCEPTION_HANDLER_NAME
-        );
-        this._rejectionListenerHandle = this._handleException.bind(
-            this,
-            false,
-            UNHANDLED_REJECTION_HANDLER_NAME
-        ); // never rethrows
-        (<any>process).on(
-            UNCAUGHT_EXCEPTION_HANDLER_NAME,
-            this._exceptionListenerHandle
-        );
-        (<any>process).on(
-            UNHANDLED_REJECTION_HANDLER_NAME,
-            this._rejectionListenerHandle
-        );
+        throw new Error("STUB");
     }
 
     public shutdown() {
-        if (this._exceptionListenerHandle) {
-            if (this._exceptionListenerHandle) {
-                process.removeListener(
-                    UNCAUGHT_EXCEPTION_HANDLER_NAME,
-                    this._exceptionListenerHandle
-                );
-            }
-            if (this._rejectionListenerHandle) {
-                process.removeListener(
-                    UNHANDLED_REJECTION_HANDLER_NAME,
-                    this._rejectionListenerHandle
-                );
-            }
-        }
-        this._exceptionListenerHandle = undefined;
-        this._rejectionListenerHandle = undefined;
-        delete this._exceptionListenerHandle;
-        delete this._rejectionListenerHandle;
+        throw new Error("STUB");
     }
 
     /**
@@ -75,24 +40,7 @@ export class AutoCollectExceptions {
      * summary describing how many exceptions were suppressed.
      */
     private _refillTokens(): void {
-        const now = Date.now();
-        if (now - this._lastRefillTime >= EXCEPTION_RATE_LIMIT_WINDOW_MS) {
-            this._lastRefillTime = now;
-            this._tokens = EXCEPTION_RATE_LIMIT_CAPACITY;
-            if (this._suppressedCount > 0 && this._client) {
-                const suppressed = this._suppressedCount;
-                this._suppressedCount = 0;
-                try {
-                    this._client.trackException({
-                        exception: new Error(
-                            `Application Insights suppressed ${suppressed} exception telemetry record(s) in the last ${EXCEPTION_RATE_LIMIT_WINDOW_MS / 1000}s due to client-side rate limiting.`
-                        ),
-                    });
-                } catch {
-                    // best-effort; do not let summary emission throw from the handler
-                }
-            }
-        }
+        throw new Error("STUB");
     }
 
     private _handleException(
@@ -100,52 +48,7 @@ export class AutoCollectExceptions {
         name: ExceptionHandle,
         error: Error | undefined = new Error(FALLBACK_ERROR_MESSAGE)
     ) {
-        if (this._client) {
-            this._refillTokens();
-            const isTerminal =
-                reThrow && !!name && process.listeners(name as any).length === 1;
-
-            // Always record the terminal/fatal exception, bypassing the rate
-            // limit — by definition it can only occur once per process.
-            if (isTerminal || this._tokens > 0) {
-                if (!isTerminal) {
-                    this._tokens--;
-                }
-                this._client.trackException({ exception: error });
-            } else {
-                this._suppressedCount++;
-            }
-
-            // Only force a flush on the terminal path where the process is
-            // about to exit. Under normal operation, let the
-            // BatchLogRecordProcessor batch exception records to avoid
-            // amplifying request rate against the ingestion endpoint.
-            if (isTerminal) {
-                try {
-                    (logs.getLoggerProvider() as LoggerProvider).forceFlush().then(() => {
-                        // eslint-disable-next-line no-console
-                        console.error(error);
-                        // eslint-disable-next-line no-process-exit
-                        process.exit(1);
-                    }, () => {
-                        // eslint-disable-next-line no-console
-                        console.error(error);
-                        // eslint-disable-next-line no-process-exit
-                        process.exit(1);
-                    });
-                } catch (flushError) {
-                    console.error(`Could not get the loggerProvider upon handling a tracked exception: ${flushError}`);
-                    // eslint-disable-next-line no-console
-                    console.error(error);
-                    // eslint-disable-next-line no-process-exit
-                    process.exit(1);
-                }
-            }
-        } else {
-            // eslint-disable-next-line no-console
-            console.error(error);
-            process.exit(1);
-        }
+        throw new Error("STUB");
     }
 }
 
@@ -165,76 +68,10 @@ export class _StackFrame {
     private _baseSize = 58; //'{"method":"","level":,"assembly":"","fileName":"","line":}'.length
 
     constructor(frame: string, level: number) {
-        this.level = level;
-        this.method = "<no_method>";
-        this.assembly = Util.getInstance().trim(frame);
-        const matches = frame.match(stackFramesRegex);
-        if (matches && matches.length >= 5) {
-            this.method = Util.getInstance().trim(matches[2]) || this.method;
-            this.fileName = Util.getInstance().trim(matches[4]) || "<no_filename>";
-            this.line = parseInt(matches[5]) || 0;
-        }
-
-        this.sizeInBytes += this.method.length;
-        this.sizeInBytes += this.fileName.length;
-        this.sizeInBytes += this.assembly.length;
-
-        // todo: these might need to be removed depending on how the back-end settles on their size calculation
-        this.sizeInBytes += this._baseSize;
-        this.sizeInBytes += this.level.toString().length;
-        this.sizeInBytes += this.line.toString().length;
+        throw new Error("STUB");
     }
 }
 
 export function parseStack(stack: any): _StackFrame[] {
-    let parsedStack: _StackFrame[] = undefined;
-    if (typeof stack === "string") {
-        const frames = stack.split("\n");
-        parsedStack = [];
-        let level = 0;
-
-        let totalSizeInBytes = 0;
-        for (let i = 0; i <= frames.length; i++) {
-            const frame = frames[i];
-            if (stackFramesRegex.test(frame)) {
-                const parsedFrame = new _StackFrame(frames[i], level++);
-                totalSizeInBytes += parsedFrame.sizeInBytes;
-                parsedStack.push(parsedFrame);
-            }
-        }
-
-        // DP Constraint - exception parsed stack must be < 32KB
-        // remove frames from the middle to meet the threshold
-        const exceptionParsedStackThreshold = 32 * 1024;
-        if (totalSizeInBytes > exceptionParsedStackThreshold) {
-            let left = 0;
-            let right = parsedStack.length - 1;
-            let size = 0;
-            let acceptedLeft = left;
-            let acceptedRight = right;
-
-            while (left < right) {
-                // check size
-                const lSize = parsedStack[left].sizeInBytes;
-                const rSize = parsedStack[right].sizeInBytes;
-                size += lSize + rSize;
-
-                if (size > exceptionParsedStackThreshold) {
-                    // remove extra frames from the middle
-                    const howMany = acceptedRight - acceptedLeft + 1;
-                    parsedStack.splice(acceptedLeft, howMany);
-                    break;
-                }
-
-                // update pointers
-                acceptedLeft = left;
-                acceptedRight = right;
-
-                left++;
-                right--;
-            }
-        }
-    }
-
-    return parsedStack;
+    throw new Error("STUB");
 }

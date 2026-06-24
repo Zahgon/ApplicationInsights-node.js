@@ -18,15 +18,14 @@ export class AzureFunctionsWriter implements IAgentLogger {
     }
 
     public log(log: any) {
-        console.info(this._getAzureFnLog(log));
+        throw new Error("STUB");
     }
 
     public error(log: any) {
-        console.error(this._getAzureFnLog(log));
+        throw new Error("STUB");
     }
 
     private _getAzureFnLog(log: any): string {
-        const output = `${AZURE_FUNCTIONS_DIAGNOSTIC_PREFIX} ${log.time},${log.level},${log.logger},\"${log.message}\",${this._appName},${this._instrumentationKey},${this._agentVersion},node.js`;
-        return output;
+        throw new Error("STUB");
     }
 }

@@ -66,117 +66,14 @@ export class ShimJsonConfig implements IJsonConfig {
     public webInstrumentationSrc: string;
 
     public static getInstance() {
-        if (!ShimJsonConfig._instance) {
-            ShimJsonConfig._instance = new ShimJsonConfig();
-        }
-        return ShimJsonConfig._instance;
+        throw new Error("STUB");
     }
 
     constructor() {
-        // Load environment variables first
-        this.connectionString = process.env[ENV_connectionString];
-        this.noDiagnosticChannel = !!process.env[ENV_noDiagnosticChannel];
-        this.noHttpAgentKeepAlive = !!process.env[ENV_noHttpAgentKeepAlive];
-        this.noPatchModules = process.env[ENV_noPatchModules] || "";
-        this.enableWebInstrumentation = !!process.env[ENV_webInstrumentationEnable];
-        this.webInstrumentationSrc = process.env[ENV_webInstrumentation_source] || "";
-        this.webInstrumentationConnectionString = process.env[ENV_webInstrumentation_connectionString] || "";
-
-        this._loadJsonFile();
+        throw new Error("STUB");
     }
 
     private _loadJsonFile() {
-        let jsonString = "";
-        const contentJsonConfig = process.env[ENV_CONTENT];
-        // JSON string added directly in env variable
-        if (contentJsonConfig) {
-            jsonString = contentJsonConfig;
-        }
-        // JSON file
-        else {
-            const configFileName = "applicationinsights.json";
-            const rootPath = path.join(__dirname, "../../../"); // Root of folder (__dirname = ../dist-esm/src)
-            let tempDir = path.join(rootPath, configFileName); // default
-            const configFile = process.env[ENV_CONFIGURATION_FILE];
-            if (configFile) {
-                if (path.isAbsolute(configFile)) {
-                    tempDir = configFile;
-                } else {
-                    tempDir = path.join(rootPath, configFile); // Relative path to applicationinsights folder
-                }
-            }
-            try {
-                jsonString = fs.readFileSync(tempDir, "utf8");
-            } catch (err) {
-                diag.info("Failed to read JSON config file: ", err);
-            }
-        }
-        try {
-            const jsonConfig: IJsonConfig = JSON.parse(jsonString);
-            if (jsonConfig.connectionString !== undefined) {
-                this.connectionString = jsonConfig.connectionString;
-            }
-            if (jsonConfig.disableAllExtendedMetrics !== undefined) {
-                this.disableAllExtendedMetrics = jsonConfig.disableAllExtendedMetrics;
-            }
-            if (jsonConfig.extendedMetricDisablers !== undefined) {
-                this.extendedMetricDisablers = jsonConfig.extendedMetricDisablers;
-            }
-            if (jsonConfig.proxyHttpUrl !== undefined) {
-                this.proxyHttpUrl = jsonConfig.proxyHttpUrl;
-            }
-            if (jsonConfig.proxyHttpsUrl !== undefined) {
-                this.proxyHttpsUrl = jsonConfig.proxyHttpsUrl;
-            }
-            if (jsonConfig.noDiagnosticChannel !== undefined) {
-                this.noDiagnosticChannel = jsonConfig.noDiagnosticChannel;
-            }
-            if (jsonConfig.noHttpAgentKeepAlive !== undefined) {
-                this.noHttpAgentKeepAlive = jsonConfig.noHttpAgentKeepAlive;
-            }
-            if (jsonConfig.noPatchModules !== undefined) {
-                this.noPatchModules = jsonConfig.noPatchModules;
-            }
-            if (jsonConfig.enableWebInstrumentation !== undefined) {
-                this.enableWebInstrumentation = jsonConfig.enableWebInstrumentation;
-            }
-            if (jsonConfig.webInstrumentationSrc !== undefined) {
-                this.webInstrumentationSrc = jsonConfig.webInstrumentationSrc;
-            }
-            if (jsonConfig.webInstrumentationConnectionString !== undefined) {
-                this.webInstrumentationConnectionString = jsonConfig.webInstrumentationConnectionString;
-            }
-            this.endpointUrl = jsonConfig.endpointUrl;
-            this.samplingPercentage = jsonConfig.samplingPercentage;
-            this.enableAutoCollectExternalLoggers = jsonConfig.enableAutoCollectExternalLoggers;
-            this.enableAutoCollectConsole = jsonConfig.enableAutoCollectConsole;
-            this.enableLoggerErrorToTrace = jsonConfig.enableLoggerErrorToTrace;
-            this.enableAutoCollectExceptions = jsonConfig.enableAutoCollectExceptions;
-            this.enableAutoCollectPerformance = jsonConfig.enableAutoCollectPerformance;
-            this.enableAutoCollectPreAggregatedMetrics = jsonConfig.enableAutoCollectPreAggregatedMetrics;
-            this.enableAutoDependencyCorrelation = jsonConfig.enableAutoDependencyCorrelation;
-            this.maxBatchSize = jsonConfig.maxBatchSize;
-            this.maxBatchIntervalMs = jsonConfig.maxBatchIntervalMs;
-            this.disableAppInsights = jsonConfig.disableAppInsights;
-            this.correlationHeaderExcludedDomains = jsonConfig.correlationHeaderExcludedDomains;
-            this.ignoreLegacyHeaders = jsonConfig.ignoreLegacyHeaders;
-            this.distributedTracingMode = jsonConfig.distributedTracingMode;
-            this.enableAutoCollectExtendedMetrics = jsonConfig.enableAutoCollectExtendedMetrics;
-            this.enableAutoCollectHeartbeat = jsonConfig.enableAutoCollectHeartbeat;
-            this.enableAutoCollectRequests = jsonConfig.enableAutoCollectRequests;
-            this.enableAutoCollectDependencies = jsonConfig.enableAutoCollectDependencies;
-            this.enableAutoCollectIncomingRequestAzureFunctions = jsonConfig.enableAutoCollectIncomingRequestAzureFunctions;
-            this.enableUseAsyncHooks = jsonConfig.enableUseAsyncHooks;
-            this.enableUseDiskRetryCaching = jsonConfig.enableUseDiskRetryCaching;
-            this.enableResendInterval = jsonConfig.enableResendInterval;
-            this.enableMaxBytesOnDisk = jsonConfig.enableMaxBytesOnDisk;
-            this.enableInternalDebugLogging = jsonConfig.enableInternalDebugLogging;
-            this.enableInternalWarningLogging = jsonConfig.enableInternalWarningLogging;
-            this.enableSendLiveMetrics = jsonConfig.enableSendLiveMetrics;
-            this.webInstrumentationConfig = jsonConfig.webInstrumentationConfig;
-            this.quickPulseHost = jsonConfig.quickPulseHost;
-        } catch (err) {
-            diag.info("Missing or invalid JSON config file: ", err);
-        }
+        throw new Error("STUB");
     }
 }

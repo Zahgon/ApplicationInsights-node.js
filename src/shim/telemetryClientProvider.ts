@@ -25,33 +25,15 @@ export class TelemetryClientProvider {
     private _logProcessors: LogRecordProcessor[] = [];
 
     constructor(private _options: AzureMonitorOpenTelemetryOptions) {
-        const resource = this._options.resource ?? defaultResource();
-
-        this._spanProcessors = this._setupTracing();
-        this._logProcessors = this._setupLogging();
-        this._metricReaders = this._setupMetrics();
-
-        this._tracerProvider = new NodeTracerProvider({
-            resource,
-            sampler: this._createSampler(),
-            spanProcessors: this._spanProcessors,
-        });
-        this._meterProvider = new MeterProvider({
-            resource,
-            readers: this._metricReaders,
-        });
-        this._loggerProvider = new LoggerProvider({
-            resource,
-            processors: this._logProcessors,
-        });
+        throw new Error("STUB");
     }
 
     public getTracer(name: string) {
-        return this._tracerProvider.getTracer(name);
+        throw new Error("STUB");
     }
 
     public getMeter(name: string) {
-        return this._meterProvider.getMeter(name);
+        throw new Error("STUB");
     }
 
     public getLogger(name: string) {
@@ -59,113 +41,30 @@ export class TelemetryClientProvider {
     }
 
     public async flush() {
-        await Promise.all([
-            this._runWithErrorHandling(this._meterProvider.forceFlush(), "Failed to flush metrics"),
-            this._runWithErrorHandling(this._tracerProvider.forceFlush(), "Failed to flush traces"),
-            this._runWithErrorHandling(this._loggerProvider.forceFlush(), "Failed to flush logs"),
-        ]);
+        throw new Error("STUB");
     }
 
     public async shutdown() {
-        await Promise.all([
-            ...this._metricReaders.map((reader) => this._runWithErrorHandling(reader.shutdown(), "Failed to shutdown metric reader")),
-            ...this._spanProcessors.map((processor) => this._runWithErrorHandling(processor.shutdown(), "Failed to shutdown span processor")),
-            ...this._logProcessors.map((processor) => this._runWithErrorHandling(processor.shutdown(), "Failed to shutdown log processor")),
-            this._runWithErrorHandling(this._meterProvider.shutdown(), "Failed to shutdown meter provider"),
-            this._runWithErrorHandling(this._tracerProvider.shutdown(), "Failed to shutdown tracer provider"),
-            this._runWithErrorHandling(this._loggerProvider.shutdown(), "Failed to shutdown logger provider"),
-        ]);
+        throw new Error("STUB");
     }
 
     private _createSampler(): Sampler | undefined {
-        if (this._options?.samplingRatio === undefined) {
-            return undefined;
-        }
-        return new ParentBasedSampler({
-            root: new TraceIdRatioBasedSampler(this._options.samplingRatio),
-        });
+        throw new Error("STUB");
     }
 
     private _setupTracing(): SpanProcessor[] {
-        const processors: SpanProcessor[] = [];
-        try {
-            const exporter = new AzureMonitorTraceExporter(this._options.azureMonitorExporterOptions);
-            processors.push(new BatchSpanProcessor(exporter));
-        } catch (error) {
-            diag.error("Failed to configure Azure Monitor trace exporter", error);
-        }
-
-        if (this._options.otlpTraceExporterConfig?.enabled) {
-            try {
-                const otlpExporter = new OTLPTraceExporter(this._options.otlpTraceExporterConfig);
-                processors.push(new BatchSpanProcessor(otlpExporter));
-            } catch (error) {
-                diag.error("Failed to configure OTLP trace exporter", error);
-            }
-        }
-
-        if (this._options.spanProcessors) {
-            for (const processor of this._options.spanProcessors) {
-                processors.push(processor);
-            }
-        }
-
-        return processors;
+        throw new Error("STUB");
     }
 
     private _setupLogging(): LogRecordProcessor[] {
-        const processors: LogRecordProcessor[] = [];
-        try {
-            const exporter = new AzureMonitorLogExporter(this._options.azureMonitorExporterOptions);
-            processors.push(new BatchLogRecordProcessor(exporter));
-        } catch (error) {
-            diag.error("Failed to configure Azure Monitor log exporter", error);
-        }
-
-        if (this._options.otlpLogExporterConfig?.enabled) {
-            try {
-                const otlpExporter = new OTLPLogExporter(this._options.otlpLogExporterConfig);
-                processors.push(new BatchLogRecordProcessor(otlpExporter));
-            } catch (error) {
-                diag.error("Failed to configure OTLP log exporter", error);
-            }
-        }
-
-        if (this._options.logRecordProcessors) {
-            for (const processor of this._options.logRecordProcessors) {
-                processors.push(processor);
-            }
-        }
-
-        return processors;
+        throw new Error("STUB");
     }
 
     private _setupMetrics(): MetricReader[] {
-        const readers: MetricReader[] = [];
-        try {
-            const exporter = new AzureMonitorMetricExporter(this._options.azureMonitorExporterOptions);
-            readers.push(new PeriodicExportingMetricReader({ exporter }));
-        } catch (error) {
-            diag.error("Failed to configure Azure Monitor metric exporter", error);
-        }
-
-        if (this._options.otlpMetricExporterConfig?.enabled) {
-            try {
-                const otlpExporter = new OTLPMetricExporter(this._options.otlpMetricExporterConfig);
-                readers.push(new PeriodicExportingMetricReader({ exporter: otlpExporter }));
-            } catch (error) {
-                diag.error("Failed to configure OTLP metric exporter", error);
-            }
-        }
-
-        return readers;
+        throw new Error("STUB");
     }
 
     private async _runWithErrorHandling<T>(promise: Promise<T>, message: string) {
-        try {
-            await promise;
-        } catch (error) {
-            diag.error(message, error);
-        }
+        throw new Error("STUB");
     }
 }

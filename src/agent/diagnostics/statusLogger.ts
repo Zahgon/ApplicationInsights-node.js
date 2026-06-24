@@ -25,18 +25,10 @@ export class StatusLogger {
     }
 
     public logStatus(status: IStatusContract, cb?: (err: Error) => void) {
-        this._addCommonProperties(status);
-        if (typeof cb === "function" && this._agentLogger instanceof FileWriter) {
-            this._agentLogger.callback = cb;
-        }
-        this._agentLogger.log(status);
+        throw new Error("STUB");
     }
 
     private _addCommonProperties(status: IStatusContract) {
-        status.AppType = this._language;
-        status.MachineName = this._machineName;
-        status.PID = this._processId;
-        status.SdkVersion = this._sdkVersion;
-        status.Ikey = this._instrumentationKey;
+        throw new Error("STUB");
     }
 }

@@ -32,12 +32,7 @@ export let defaultClient: TelemetryClient;
  * and start the SDK.
  */
 export function setup(setupString?: string) {
-    if (!defaultClient) {
-        defaultClient = new TelemetryClient(setupString, { useGlobalProviders: true });
-    } else {
-        defaultClient.pushWarningToLog("Setup has already been called once. To set up a new client, please use TelemetryClient instead.")
-    }
-    return Configuration;
+    throw new Error("STUB");
 }
 
 /**
@@ -47,17 +42,7 @@ export function setup(setupString?: string) {
  * @returns {ApplicationInsights} this class
  */
 export function start() {
-    try {
-        if (!defaultClient) {
-            diag.setLogger(new DiagConsoleLogger());
-            diag.warn("Start cannot be called before setup. Please call setup() first.");
-        } else {
-            defaultClient.initialize();
-        }
-        return Configuration;
-    } catch (error) {
-        diag.warn(`Failed to start default client: ${Util.getInstance().dumpObj(error)}`);
-    }
+    throw new Error("STUB");
 }
 
 /**
@@ -74,7 +59,7 @@ export function start() {
  * @returns A plain object for request storage or null if automatic dependency correlation is disabled.
  */
 export function getCorrelationContext(): ICorrelationContext {
-    return CorrelationContextManager.getCurrentContext();
+    throw new Error("STUB");
 }
 
 /**
@@ -85,7 +70,7 @@ export function startOperation(
     arg1: AzureFnContext | (http.IncomingMessage | AzureFnContext) | SpanContext | Span,
     arg2?: HttpRequest | string
 ): ICorrelationContext | null {
-    return CorrelationContextManager.startOperation(arg1, arg2);
+    throw new Error("STUB");
 }
 
 /**
@@ -95,7 +80,7 @@ export function startOperation(
  * correctly to an asynchronous callback.
  */
 export function wrapWithCorrelationContext<T>(fn: T, context?: ICorrelationContext): T {
-    return CorrelationContextManager.wrapCallback<T>(fn, context);
+    throw new Error("STUB");
 }
 
 /**
@@ -110,10 +95,7 @@ export class Configuration {
      */
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
     public static setDistributedTracingMode(value: number) {
-        if (defaultClient) {
-            defaultClient.config.distributedTracingMode = value;
-        }
-        return Configuration;
+        throw new Error("STUB");
     }
 
     /**
@@ -123,11 +105,7 @@ export class Configuration {
      * @returns {Configuration} this class
      */
     public static setAutoCollectConsole(value: boolean, collectConsoleLog = false) {
-        if (defaultClient) {
-            defaultClient.config.enableAutoCollectExternalLoggers = value;
-            defaultClient.config.enableAutoCollectConsole = collectConsoleLog;
-        }
-        return Configuration;
+        throw new Error("STUB");
     }
 
     /**
@@ -136,10 +114,7 @@ export class Configuration {
      * @returns {Configuration} this class
      */
     public static setAutoCollectExceptions(value: boolean) {
-        if (defaultClient) {
-            defaultClient.config.enableAutoCollectExceptions = value;
-        }
-        return Configuration;
+        throw new Error("STUB");
     }
 
     /**
@@ -150,11 +125,7 @@ export class Configuration {
      */
     // eslint-disable-next-line @typescript-eslint/no-unused-vars 
     public static setAutoCollectPerformance(value: boolean, collectExtendedMetrics: any) {
-        if (defaultClient) {
-            defaultClient.config.enableAutoCollectPerformance = value;
-            defaultClient.config.enableAutoCollectExtendedMetrics = collectExtendedMetrics;
-        }
-        return Configuration;
+        throw new Error("STUB");
     }
 
     /**
@@ -163,10 +134,7 @@ export class Configuration {
      * @returns {Configuration} this class
      */
     public static setAutoCollectPreAggregatedMetrics(value: boolean) {
-        if (defaultClient) {
-            defaultClient.config.enableAutoCollectPreAggregatedMetrics = value;
-        }
-        return Configuration;
+        throw new Error("STUB");
     }
 
     /**
@@ -175,10 +143,7 @@ export class Configuration {
      * @returns {Configuration} this class
      */
     public static setAutoCollectHeartbeat(value: boolean) {
-        if (defaultClient) {
-            defaultClient.config.enableAutoCollectHeartbeat = value;
-        }
-        return Configuration;
+        throw new Error("STUB");
     }
 
     /**
@@ -188,11 +153,7 @@ export class Configuration {
      * @returns {Configuration} this class
      */
     public static enableWebInstrumentation(value: boolean, WebSnippetConnectionString?: string) {
-        if (defaultClient) {
-            defaultClient.config.enableWebInstrumentation = value;
-            defaultClient.config.webInstrumentationConnectionString = WebSnippetConnectionString;
-        }
-        return Configuration;
+        throw new Error("STUB");
     }
 
     /**
@@ -201,10 +162,7 @@ export class Configuration {
      * @returns {Configuration} this class
      */
     public static setAutoCollectRequests(value: boolean) {
-        if (defaultClient) {
-            defaultClient.config.enableAutoCollectRequests = value;
-        }
-        return Configuration;
+        throw new Error("STUB");
     }
 
     /**
@@ -213,10 +171,7 @@ export class Configuration {
      * @returns {Configuration} this class
      */
     public static setAutoCollectDependencies(value: boolean) {
-        if (defaultClient) {
-            defaultClient.config.enableAutoCollectDependencies = value;
-        }
-        return Configuration;
+        throw new Error("STUB");
     }
 
     /**
@@ -226,11 +181,7 @@ export class Configuration {
      * @returns {Configuration} this class
      */
     public static setAutoDependencyCorrelation(value: boolean, useAsyncHooks?: boolean) {
-        if (defaultClient) {
-            defaultClient.config.enableAutoDependencyCorrelation = value;
-            defaultClient.config.enableUseAsyncHooks = useAsyncHooks;
-        }
-        return Configuration;
+        throw new Error("STUB");
     }
 
     /**
@@ -244,12 +195,7 @@ export class Configuration {
      * @returns {Configuration} this class
      */
     public static setUseDiskRetryCaching(value: boolean, resendInterval?: number, maxBytesOnDisk?: number) {
-        if (defaultClient) {
-            defaultClient.config.enableUseDiskRetryCaching = value;
-            defaultClient.config.enableResendInterval = resendInterval;
-            defaultClient.config.enableMaxBytesOnDisk = maxBytesOnDisk;
-        }
-        return Configuration;
+        throw new Error("STUB");
     }
 
     /**
@@ -259,11 +205,7 @@ export class Configuration {
      * @returns {Configuration} this class
      */
     public static setInternalLogging(enableDebugLogger = false, enableWarningLogger = true) {
-        if (defaultClient) {
-            defaultClient.config.enableInternalDebugLogging = enableDebugLogger;
-            defaultClient.config.enableInternalWarningLogging = enableWarningLogger;
-        }
-        return Configuration;
+        throw new Error("STUB");
     }
 
     /**
@@ -272,10 +214,7 @@ export class Configuration {
      * @returns {Configuration} this class
      */
     public static setAutoCollectIncomingRequestAzureFunctions(value: boolean) {
-        if (defaultClient) {
-            defaultClient.config.enableAutoCollectIncomingRequestAzureFunctions = value;
-        }
-        return Configuration;
+        throw new Error("STUB");
     }
 
     /**
@@ -283,10 +222,7 @@ export class Configuration {
      * @param enable if true, enables communication with the live metrics service
      */
     public static setSendLiveMetrics(enable = false) {
-        if (defaultClient) {
-            defaultClient.config.enableSendLiveMetrics = enable;
-        }
-        return Configuration;
+        throw new Error("STUB");
     }
 
     /**
@@ -295,10 +231,7 @@ export class Configuration {
      * @returns {Configuration} this class
      */
     public static setAzureMonitorOptions(value: AzureMonitorOpenTelemetryOptions) {
-        if (defaultClient) {
-            defaultClient.config.azureMonitorOpenTelemetryOptions = value
-        }
-        return Configuration
+        throw new Error("STUB");
     }
 }
 
@@ -306,8 +239,5 @@ export class Configuration {
  * Disposes the default client and all the auto collectors so they can be reinitialized with different configuration
  */
 export function dispose() {
-    if (defaultClient) {
-        defaultClient.shutdown();
-    }
-    defaultClient = null;
+    throw new Error("STUB");
 }

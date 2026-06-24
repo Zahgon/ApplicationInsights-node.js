@@ -22,102 +22,69 @@ export class StatsbeatFeaturesManager {
      * Get the singleton instance of StatsbeatFeaturesManager
      */
     public static getInstance(): StatsbeatFeaturesManager {
-        if (!StatsbeatFeaturesManager.instance) {
-            StatsbeatFeaturesManager.instance = new StatsbeatFeaturesManager();
-        }
-        return StatsbeatFeaturesManager.instance;
+        throw new Error("STUB");
     }
 
     /**
      * Get the current statsbeat features configuration from environment variable
      */
     private getCurrentConfig(): StatsbeatFeaturesConfig {
-        const envValue = process.env[AZURE_MONITOR_STATSBEAT_FEATURES];
-        if (envValue) {
-            try {
-                return JSON.parse(envValue);
-            } catch (error) {
-                // If parsing fails, return default values
-                return {
-                    instrumentation: StatsbeatInstrumentation.NONE,
-                    feature: StatsbeatFeature.SHIM
-                };
-            }
-        }
-        return {
-            instrumentation: StatsbeatInstrumentation.NONE,
-            feature: StatsbeatFeature.SHIM
-        };
+        throw new Error("STUB");
     }
 
     /**
      * Set the statsbeat features environment variable with updated configuration
      */
     private setConfig(config: StatsbeatFeaturesConfig): void {
-        process.env[AZURE_MONITOR_STATSBEAT_FEATURES] = JSON.stringify(config);
+        throw new Error("STUB");
     }
 
     /**
      * Enable a specific statsbeat feature by setting the corresponding bit
      */
     public enableFeature(feature: StatsbeatFeature): void {
-        const currentConfig = this.getCurrentConfig();
-        currentConfig.feature |= feature; // Use bitwise OR to set the bit
-        this.setConfig(currentConfig);
+        throw new Error("STUB");
     }
 
     /**
      * Disable a specific statsbeat feature by clearing the corresponding bit
      */
     public disableFeature(feature: StatsbeatFeature): void {
-        const currentConfig = this.getCurrentConfig();
-        currentConfig.feature &= ~feature; // Use bitwise AND with NOT to clear the bit
-        this.setConfig(currentConfig);
+        throw new Error("STUB");
     }
 
     /**
      * Check if a specific statsbeat feature is enabled
      */
     public isFeatureEnabled(feature: StatsbeatFeature): boolean {
-        const currentConfig = this.getCurrentConfig();
-        return (currentConfig.feature & feature) !== 0;
+        throw new Error("STUB");
     }
 
     /**
      * Enable a specific statsbeat instrumentation by setting the corresponding bit
      */
     public enableInstrumentation(instrumentation: StatsbeatInstrumentation): void {
-        const currentConfig = this.getCurrentConfig();
-        currentConfig.instrumentation |= instrumentation; // Use bitwise OR to set the bit
-        this.setConfig(currentConfig);
+        throw new Error("STUB");
     }
 
     /**
      * Disable a specific statsbeat instrumentation by clearing the corresponding bit
      */
     public disableInstrumentation(instrumentation: StatsbeatInstrumentation): void {
-        const currentConfig = this.getCurrentConfig();
-        currentConfig.instrumentation &= ~instrumentation; // Use bitwise AND with NOT to clear the bit
-        this.setConfig(currentConfig);
+        throw new Error("STUB");
     }
 
     /**
      * Check if a specific statsbeat instrumentation is enabled
      */
     public isInstrumentationEnabled(instrumentation: StatsbeatInstrumentation): boolean {
-        const currentConfig = this.getCurrentConfig();
-        return (currentConfig.instrumentation & instrumentation) !== 0;
+        throw new Error("STUB");
     }
 
     /**
      * Initialize the statsbeat features environment variable with default values if not set
      */
     public initialize(): void {
-        if (!process.env[AZURE_MONITOR_STATSBEAT_FEATURES]) {
-            this.setConfig({
-                instrumentation: StatsbeatInstrumentation.NONE,
-                feature: StatsbeatFeature.SHIM
-            });
-        }
+        throw new Error("STUB");
     }
 }

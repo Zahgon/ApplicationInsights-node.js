@@ -15,26 +15,6 @@ import {
 export class AzureFunctionsLoader extends AgentLoader {
     
     constructor() {
-        super();
-        if (this._canLoad) {
-            // Azure Fn specific configuration
-            this._options.enableAutoCollectPerformance = false;
-            process.env["APPLICATION_INSIGHTS_NO_STANDARD_METRICS"] = "disable";
-            const resourceAttributes: Attributes = {};
-            if (process.env.WEBSITE_SITE_NAME) {
-                resourceAttributes[SEMRESATTRS_SERVICE_NAME] =
-                    process.env.WEBSITE_SITE_NAME;
-            }
-            if (process.env.WEBSITE_INSTANCE_ID) {
-                resourceAttributes[SEMRESATTRS_SERVICE_INSTANCE_ID] =
-                    process.env.WEBSITE_INSTANCE_ID;
-            }
-            const resource = resourceFromAttributes(resourceAttributes);
-            this._options.resource = resource;
-
-            const writer = new AzureFunctionsWriter(this._instrumentationKey);
-            this._diagnosticLogger = new DiagnosticLogger(this._instrumentationKey, writer);
-            this._statusLogger = new StatusLogger(this._instrumentationKey, writer);
-        }
+        throw new Error("STUB");
     }
 }

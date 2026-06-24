@@ -18,27 +18,18 @@ export class RequestSpanProcessor implements SpanProcessor {
     }
 
     forceFlush(): Promise<void> {
-        return Promise.resolve();
+        throw new Error("STUB");
     }
 
     onStart(span: Span, _context: Context): void {
-        if (this._enableDependencyTelemetry === false) {
-            if (span.kind === SpanKind.CLIENT || span.kind === SpanKind.PRODUCER) {
-                span.spanContext().traceFlags = TraceFlags.SAMPLED;
-            }
-        }
-        if (this._enableRequestTelemetry === false) {
-            if (span.kind === SpanKind.SERVER || span.kind === SpanKind.CONSUMER) {
-                span.spanContext().traceFlags = TraceFlags.SAMPLED;
-            }
-        }
+        throw new Error("STUB");
     }
 
     onEnd(span: ReadableSpan): void {
-        return;
+        throw new Error("STUB");
     }
 
     shutdown(): Promise<void> {
-        return Promise.resolve();
+        throw new Error("STUB");
     }
 }

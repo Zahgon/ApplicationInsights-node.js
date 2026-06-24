@@ -11,50 +11,43 @@ export class Util {
     public isNodeExit = false;
 
     static getInstance() {
-        if (!Util._instance) {
-            Util._instance = new Util();
-        }
-        return Util._instance;
+        throw new Error("STUB");
     }
 
     public constructor() {
-        this._addCloseHandler();
+        throw new Error("STUB");
     }
 
     /**
      * helper method to trim strings (IE8 does not implement String.prototype.trim)
      */
     public trim(str: string): string {
-        if (typeof str === "string") {
-            return str.replace(/^\s+|\s+$/g, "");
-        }
-        return "";
+        throw new Error("STUB");
     }
 
     /**
      * Check if an object is of type Array
      */
     public isArray(obj: any): boolean {
-        return Object.prototype.toString.call(obj) === "[object Array]";
+        throw new Error("STUB");
     }
 
     /**
      * Check if an object is of type Error
      */
     public isError(obj: any): boolean {
-        return obj instanceof Error;
+        throw new Error("STUB");
     }
 
     public isPrimitive(input: any): boolean {
-        const propType = typeof input;
-        return propType === "string" || propType === "number" || propType === "boolean";
+        throw new Error("STUB");
     }
 
     /**
      * Check if an object is of type Date
      */
     public isDate(obj: any): boolean {
-        return Object.prototype.toString.call(obj) === "[object Date]";
+        throw new Error("STUB");
     }
 
     /**
@@ -62,22 +55,7 @@ export class Util {
      * @internal
      */
     public msToTimeSpan(ms: number): string {
-        let totalms = ms;
-        if (Number.isNaN(totalms) || totalms < 0 || !Number.isFinite(ms)) {
-            totalms = 0;
-        }
-
-        let sec = ((totalms / 1000) % 60).toFixed(7).replace(/0{0,4}$/, "");
-        let min = `${Math.floor(totalms / (1000 * 60)) % 60}`;
-        let hour = `${Math.floor(totalms / (1000 * 60 * 60)) % 24}`;
-        const days = Math.floor(totalms / (1000 * 60 * 60 * 24));
-
-        sec = sec.indexOf(".") < 2 ? `0${sec}` : sec;
-        min = min.length < 2 ? `0${min}` : min;
-        hour = hour.length < 2 ? `0${hour}` : hour;
-        const daysText = days > 0 ? `${days}.` : "";
-
-        return `${daysText + hour}:${min}:${sec}`;
+        throw new Error("STUB");
     }
 
     /**
@@ -86,54 +64,25 @@ export class Util {
      * Custom errors can still implement toJSON to override this functionality
      */
     protected extractError(err: Error): { message: string; code: string } {
-        // Error is often subclassed so may have code OR id properties:
-        // https://nodejs.org/api/errors.html#errors_error_code
-        const looseError = err as any;
-        return {
-            message: err.message,
-            code: looseError.code || looseError.id || "",
-        };
+        throw new Error("STUB");
     }
 
     public isDbDependency(dependencyType: string) {
-        return (
-            dependencyType.indexOf("SQL") > -1 ||
-            dependencyType === "mysql" ||
-            dependencyType === "postgresql" ||
-            dependencyType === "mongodb" ||
-            dependencyType === "redis"
-        );
+        throw new Error("STUB");
     }
 
     /**
      * Returns string representation of an object suitable for diagnostics diag.
      */
     public dumpObj(object: any): string {
-        const objectTypeDump: string = Object["prototype"].toString.call(object);
-        let propertyValueDump = "";
-        if (objectTypeDump === "[object Error]") {
-            propertyValueDump = `{ stack: '${object.stack}', message: '${object.message}', name: '${object.name}'`;
-        } else {
-            propertyValueDump = JSON.stringify(object);
-        }
-
-        return objectTypeDump + propertyValueDump;
+        throw new Error("STUB");
     }
 
     public stringify(payload: any) {
-        try {
-            return JSON.stringify(payload);
-        } catch (error) {
-            diag.warn("Failed to serialize payload", error, payload);
-        }
+        throw new Error("STUB");
     }
 
     private _addCloseHandler() {
-        if (!this._listenerAttached) {
-            process.on("exit", () => {
-                this.isNodeExit = true;
-            });
-            this._listenerAttached = true;
-        }
+        throw new Error("STUB");
     }
 }

@@ -6,10 +6,10 @@ import { IAgentLogger } from "../../types";
 
 export class ConsoleWriter implements IAgentLogger {
     log(message?: any, ...optional: any[]) {
-        console.log(Util.getInstance().stringify(message));
+        throw new Error("STUB");
     }
 
     error(message?: any, ...optional: any[]) {
-        console.error(Util.getInstance().stringify(message));
+        throw new Error("STUB");
     }
 }
